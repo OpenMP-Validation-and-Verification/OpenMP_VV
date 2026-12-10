@@ -24,7 +24,7 @@ typedef struct myvec{
 
 #pragma omp declare mapper(myvec_t v) map(tofrom: v) map(iterator(it = 0:N), tofrom: v.data[it][0:v.len])
 
-#pragma omp declare target
+#pragma omp begin declare target
 void init( myvec_t *s )
 { 
   for (int i = 0; i < N; ++i)
