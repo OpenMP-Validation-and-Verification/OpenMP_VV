@@ -29,7 +29,7 @@ void init( myvec_t *s )
 { 
   for (int i = 0; i < N; ++i)
     for (size_t j = 0; j < s.len; ++j)
-      s.data[i][j] = i; 
+      s.data[i][j] = i + j; 
 }
 
 
@@ -40,17 +40,19 @@ int test_declare_mapper_iterator() {
 
    myvec_t s;
 
-   s.data = (double *)calloc(N,sizeof(double));
    s.len  = N;
+   s.data = (double **)malloc(N * sizeof(double *));
+   for (int i = 0; i < N; ++i)
+    s.data[i] = (double *)calloc(s.len, sizeof(double));
 
   #pragma omp target
   {
     init(&s);
   }
 
-  for (int i = 0; i < N; ++i) {
-    OMPVV_TEST_AND_SET(errors, s.data[i] != i);
-  }	
+  for (int i = 0; i < N; ++i)
+    for (size_t j = 0; j < s.len; ++j)
+      OMPVV_TEST_AND_SET(errors, s.data[i][j] != (double)(i + j));
   
   return errors;
 }
