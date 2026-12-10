@@ -28,7 +28,7 @@ typedef struct myvec{
 void init( myvec_t *s )
 { 
   for (int i = 0; i < N; ++i)
-    for (size_t j = 0; j < s.len; ++j)
+    for (size_t j = 0; j < s->len; ++j)
       s->data[i][j] = i + j; 
 }
 #pragma omp end declare target
