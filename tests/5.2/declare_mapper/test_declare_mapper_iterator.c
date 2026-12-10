@@ -19,7 +19,7 @@
 
 typedef struct myvec{
     size_t len;
-    double *data;
+    double *data[N];
 } myvec_t;
 
 #pragma omp declare mapper(myvec_t v) map(tofrom: v) map(iterator(it = 0:N), tofrom: v.data[it][0:v.len])
