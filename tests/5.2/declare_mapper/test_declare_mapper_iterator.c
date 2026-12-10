@@ -27,8 +27,9 @@ typedef struct myvec{
 
 void init( myvec_t *s )
 { 
-  for(size_t i = 0; i < s->len; i++)
-    s->data[i] = i; 
+  for (int i = 0; i < N; ++i)
+    for (size_t j = 0; j < s.len; ++j)
+      s.data[i][j] = i; 
 }
 
 
