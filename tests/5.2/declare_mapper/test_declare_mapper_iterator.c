@@ -24,14 +24,14 @@ typedef struct myvec{
 
 #pragma omp declare mapper(myvec_t v) map(tofrom: v) map(iterator(it = 0:N), tofrom: v.data[it][0:v.len])
 
-
+#pragma omp declare target
 void init( myvec_t *s )
 { 
   for (int i = 0; i < N; ++i)
     for (size_t j = 0; j < s.len; ++j)
-      s.data[i][j] = i + j; 
+      s->data[i][j] = i + j; 
 }
-
+#pragma omp end declare target
 
 int test_declare_mapper_iterator() { 
 
@@ -41,7 +41,7 @@ int test_declare_mapper_iterator() {
    myvec_t s;
 
    s.len  = N;
-   s.data = (double **)malloc(N * sizeof(double *));
+   
    for (int i = 0; i < N; ++i)
     s.data[i] = (double *)calloc(s.len, sizeof(double));
 
@@ -53,6 +53,9 @@ int test_declare_mapper_iterator() {
   for (int i = 0; i < N; ++i)
     for (size_t j = 0; j < s.len; ++j)
       OMPVV_TEST_AND_SET(errors, s.data[i][j] != (double)(i + j));
+
+  for (int i = 0; i < N; ++i)
+    free(s.data[i]);
   
   return errors;
 }
