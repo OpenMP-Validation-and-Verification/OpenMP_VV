@@ -82,7 +82,7 @@ contains
     integer function test_loop_lastprivate_target_teams() result(errors)
         real :: a(m,n)
         integer :: i_last(n)
-        integer :: i, j, j_last
+        integer :: i, j
 
         !$omp target teams num_teams(4) map(from: a, i_last, j)
         !$omp loop bind(teams)
